@@ -3,12 +3,6 @@
     "items": [
       {
         "tipo": "viento",
-        "fecha": "2026-11-28",
-        "desde": 5,
-        "hasta": 13
-      },
-      {
-        "tipo": "viento",
         "fecha": "2026-11-29",
         "desde": 5,
         "hasta": 16
@@ -22,7 +16,7 @@
       {
         "tipo": "viento",
         "fecha": "2026-12-01",
-        "desde": 8,
+        "desde": 5,
         "hasta": 16
       }
     ]
