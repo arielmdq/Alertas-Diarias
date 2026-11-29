@@ -20,6 +20,12 @@
         "hasta": 16
       },
       {
+        "tipo": "viento",
+        "fecha": "2026-12-01",
+        "desde": 5,
+        "hasta": 16
+      },
+      {
         "tipo": "verde",
         "fecha": "2026-12-03",
         "desde": 5,
