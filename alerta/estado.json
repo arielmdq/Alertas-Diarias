@@ -4,18 +4,18 @@
       {
         "tipo": "viento",
         "fecha": "2026-12-01",
-        "desde": 5,
-        "hasta": 16
-      },
-      {
-        "tipo": "viento",
-        "fecha": "2026-12-01",
         "desde": 17,
         "hasta": 19
       },
       {
         "tipo": "verde",
         "fecha": "2026-12-03",
+        "desde": 5,
+        "hasta": 16
+      },
+      {
+        "tipo": "verde",
+        "fecha": "2026-12-04",
         "desde": 5,
         "hasta": 16
       },
@@ -35,19 +35,19 @@
         "tipo": "viento",
         "fecha": "2026-12-05",
         "desde": 5,
-        "hasta": 13
+        "hasta": 16
       }
     ]
   },
   "precios": {
     "BTC": {
       "fecha": "2026-12-01",
-      "subio": 0,
+      "subio": 1,
       "bajo": 0
     },
     "ETH": {
       "fecha": "2026-12-01",
-      "subio": 0,
+      "subio": 1,
       "bajo": 0
     },
     "SPY": {
