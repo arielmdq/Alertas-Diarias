@@ -39,12 +39,12 @@
       "bajo": 1
     },
     "SPY": {
-      "fecha": "2026-12-01",
+      "fecha": "2026-12-02",
       "subio": 0,
       "bajo": 0
     },
     "GLD": {
-      "fecha": "2026-12-01",
+      "fecha": "2026-12-02",
       "subio": 0,
       "bajo": 0
     },
@@ -54,19 +54,19 @@
       "bajo": 0
     },
     "VIST": {
-      "fecha": "2026-12-01",
+      "fecha": "2026-12-02",
       "subio": 0,
       "bajo": 0
     },
     "YPF": {
-      "fecha": "2026-12-01",
-      "subio": 2,
+      "fecha": "2026-12-02",
+      "subio": 0,
       "bajo": 0
     },
     "NVDA": {
-      "fecha": "2026-12-01",
-      "subio": 1,
-      "bajo": 0
+      "fecha": "2026-12-02",
+      "subio": 0,
+      "bajo": 1
     }
   }
 }
