@@ -4,12 +4,6 @@
       {
         "tipo": "verde",
         "fecha": "2026-12-03",
-        "desde": 5,
-        "hasta": 16
-      },
-      {
-        "tipo": "verde",
-        "fecha": "2026-12-03",
         "desde": 17,
         "hasta": 19
       },
@@ -45,13 +39,13 @@
       "bajo": 4
     },
     "SPY": {
-      "fecha": "2026-12-02",
+      "fecha": "2026-12-03",
       "subio": 0,
       "bajo": 0
     },
     "GLD": {
-      "fecha": "2026-12-02",
-      "subio": 0,
+      "fecha": "2026-12-03",
+      "subio": 1,
       "bajo": 0
     },
     "YPFD": {
@@ -60,17 +54,17 @@
       "bajo": 0
     },
     "VIST": {
-      "fecha": "2026-12-02",
+      "fecha": "2026-12-03",
       "subio": 0,
-      "bajo": 0
+      "bajo": 1
     },
     "YPF": {
-      "fecha": "2026-12-02",
+      "fecha": "2026-12-03",
       "subio": 0,
-      "bajo": 0
+      "bajo": 2
     },
     "NVDA": {
-      "fecha": "2026-12-02",
+      "fecha": "2026-12-03",
       "subio": 0,
       "bajo": 1
     }
