@@ -42,19 +42,19 @@
       "bajo": 0
     },
     "VIST": {
-      "fecha": "2026-12-04",
+      "fecha": "2026-12-03",
       "subio": 0,
-      "bajo": 0
+      "bajo": 2
     },
     "YPF": {
-      "fecha": "2026-12-04",
-      "subio": 1,
-      "bajo": 0
+      "fecha": "2026-12-03",
+      "subio": 0,
+      "bajo": 2
     },
     "NVDA": {
-      "fecha": "2026-12-04",
+      "fecha": "2026-12-03",
       "subio": 0,
-      "bajo": 3
+      "bajo": 0
     }
   }
 }
