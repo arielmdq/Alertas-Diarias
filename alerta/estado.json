@@ -3,13 +3,13 @@
     "items": [
       {
         "tipo": "verde",
-        "fecha": "2026-12-06",
+        "fecha": "2026-12-09",
         "desde": 5,
-        "hasta": 19
+        "hasta": 7
       },
       {
         "tipo": "verde",
-        "fecha": "2026-12-09",
+        "fecha": "2026-12-10",
         "desde": 5,
         "hasta": 7
       }
@@ -18,12 +18,12 @@
   "precios": {
     "BTC": {
       "fecha": "2026-12-06",
-      "subio": 1,
+      "subio": 3,
       "bajo": 0
     },
     "ETH": {
       "fecha": "2026-12-06",
-      "subio": 2,
+      "subio": 4,
       "bajo": 0
     },
     "SPY": {
