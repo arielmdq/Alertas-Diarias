@@ -12,6 +12,24 @@
         "fecha": "2026-12-11",
         "desde": 5,
         "hasta": 10
+      },
+      {
+        "tipo": "verde",
+        "fecha": "2026-12-11",
+        "desde": 11,
+        "hasta": 13
+      },
+      {
+        "tipo": "verde",
+        "fecha": "2026-12-12",
+        "desde": 5,
+        "hasta": 7
+      },
+      {
+        "tipo": "viento",
+        "fecha": "2026-12-12",
+        "desde": 5,
+        "hasta": 10
       }
     ]
   },
@@ -42,19 +60,19 @@
       "bajo": 0
     },
     "VIST": {
-      "fecha": "2026-12-07",
+      "fecha": "2026-12-08",
       "subio": 0,
       "bajo": 0
     },
     "YPF": {
-      "fecha": "2026-12-07",
+      "fecha": "2026-12-08",
       "subio": 0,
-      "bajo": 1
+      "bajo": 0
     },
     "NVDA": {
-      "fecha": "2026-12-07",
+      "fecha": "2026-12-08",
       "subio": 0,
-      "bajo": 2
+      "bajo": 0
     }
   }
 }
