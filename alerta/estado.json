@@ -17,14 +17,14 @@
   },
   "precios": {
     "BTC": {
-      "fecha": "2026-12-07",
-      "subio": 3,
+      "fecha": "2026-12-08",
+      "subio": 0,
       "bajo": 0
     },
     "ETH": {
-      "fecha": "2026-12-07",
-      "subio": 2,
-      "bajo": 0
+      "fecha": "2026-12-08",
+      "subio": 0,
+      "bajo": 1
     },
     "SPY": {
       "fecha": "2026-12-07",
