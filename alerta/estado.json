@@ -8,10 +8,10 @@
         "hasta": 10
       },
       {
-        "tipo": "verde",
-        "fecha": "2026-12-13",
+        "tipo": "viento",
+        "fecha": "2026-12-14",
         "desde": 5,
-        "hasta": 7
+        "hasta": 10
       }
     ]
   },
