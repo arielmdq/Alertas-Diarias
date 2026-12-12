@@ -4,7 +4,7 @@
       {
         "tipo": "viento",
         "fecha": "2026-12-12",
-        "desde": 8,
+        "desde": 5,
         "hasta": 10
       },
       {
@@ -18,29 +18,41 @@
         "fecha": "2026-12-15",
         "desde": 5,
         "hasta": 7
+      },
+      {
+        "tipo": "viento",
+        "fecha": "2026-12-15",
+        "desde": 11,
+        "hasta": 13
+      },
+      {
+        "tipo": "viento",
+        "fecha": "2026-12-16",
+        "desde": 5,
+        "hasta": 10
       }
     ]
   },
   "precios": {
     "BTC": {
-      "fecha": "2026-12-11",
-      "subio": 0,
-      "bajo": 2
+      "fecha": "2026-12-12",
+      "subio": 1,
+      "bajo": 0
     },
     "ETH": {
-      "fecha": "2026-12-11",
+      "fecha": "2026-12-12",
+      "subio": 0,
+      "bajo": 0
+    },
+    "SPY": {
+      "fecha": "2026-12-10",
       "subio": 0,
       "bajo": 1
     },
-    "SPY": {
-      "fecha": "2026-12-11",
-      "subio": 0,
-      "bajo": 0
-    },
     "GLD": {
-      "fecha": "2026-12-11",
+      "fecha": "2026-12-10",
       "subio": 0,
-      "bajo": 0
+      "bajo": 1
     },
     "YPFD": {
       "fecha": "2026-11-06",
@@ -48,19 +60,19 @@
       "bajo": 0
     },
     "VIST": {
-      "fecha": "2026-12-10",
+      "fecha": "2026-12-11",
       "subio": 0,
-      "bajo": 0
+      "bajo": 1
     },
     "YPF": {
-      "fecha": "2026-12-10",
+      "fecha": "2026-12-11",
       "subio": 0,
       "bajo": 0
     },
     "NVDA": {
-      "fecha": "2026-12-10",
+      "fecha": "2026-12-11",
       "subio": 0,
-      "bajo": 2
+      "bajo": 0
     }
   }
 }
