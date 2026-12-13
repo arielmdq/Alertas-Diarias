@@ -5,13 +5,13 @@
         "tipo": "verde",
         "fecha": "2026-12-13",
         "desde": 11,
-        "hasta": 13
+        "hasta": 16
       },
       {
         "tipo": "viento",
         "fecha": "2026-12-14",
-        "desde": 5,
-        "hasta": 13
+        "desde": 14,
+        "hasta": 16
       },
       {
         "tipo": "viento",
@@ -23,13 +23,7 @@
         "tipo": "viento",
         "fecha": "2026-12-17",
         "desde": 5,
-        "hasta": 7
-      },
-      {
-        "tipo": "viento",
-        "fecha": "2026-12-17",
-        "desde": 11,
-        "hasta": 16
+        "hasta": 19
       }
     ]
   },
@@ -41,7 +35,7 @@
     },
     "ETH": {
       "fecha": "2026-12-13",
-      "subio": 0,
+      "subio": 1,
       "bajo": 0
     },
     "SPY": {
