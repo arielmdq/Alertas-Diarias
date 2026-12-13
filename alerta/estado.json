@@ -2,21 +2,15 @@
   "olas": {
     "items": [
       {
-        "tipo": "viento",
-        "fecha": "2026-12-14",
-        "desde": 5,
+        "tipo": "verde",
+        "fecha": "2026-12-13",
+        "desde": 11,
         "hasta": 13
       },
       {
         "tipo": "viento",
-        "fecha": "2026-12-15",
+        "fecha": "2026-12-14",
         "desde": 5,
-        "hasta": 7
-      },
-      {
-        "tipo": "viento",
-        "fecha": "2026-12-15",
-        "desde": 11,
         "hasta": 13
       },
       {
@@ -39,14 +33,14 @@
       "bajo": 0
     },
     "SPY": {
-      "fecha": "2026-12-10",
+      "fecha": "2026-12-11",
       "subio": 0,
-      "bajo": 1
+      "bajo": 0
     },
     "GLD": {
-      "fecha": "2026-12-10",
+      "fecha": "2026-12-11",
       "subio": 0,
-      "bajo": 1
+      "bajo": 0
     },
     "YPFD": {
       "fecha": "2026-11-06",
