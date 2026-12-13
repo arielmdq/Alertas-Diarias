@@ -18,17 +18,29 @@
         "fecha": "2026-12-16",
         "desde": 5,
         "hasta": 10
+      },
+      {
+        "tipo": "viento",
+        "fecha": "2026-12-17",
+        "desde": 5,
+        "hasta": 7
+      },
+      {
+        "tipo": "viento",
+        "fecha": "2026-12-17",
+        "desde": 11,
+        "hasta": 16
       }
     ]
   },
   "precios": {
     "BTC": {
-      "fecha": "2026-12-12",
-      "subio": 1,
+      "fecha": "2026-12-13",
+      "subio": 0,
       "bajo": 0
     },
     "ETH": {
-      "fecha": "2026-12-12",
+      "fecha": "2026-12-13",
       "subio": 0,
       "bajo": 0
     },
