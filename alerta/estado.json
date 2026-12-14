@@ -2,14 +2,20 @@
   "olas": {
     "items": [
       {
-        "tipo": "verde",
-        "fecha": "2026-12-13",
+        "tipo": "viento",
+        "fecha": "2026-12-14",
         "desde": 11,
-        "hasta": 16
+        "hasta": 13
       },
       {
         "tipo": "viento",
-        "fecha": "2026-12-14",
+        "fecha": "2026-12-15",
+        "desde": 8,
+        "hasta": 10
+      },
+      {
+        "tipo": "viento",
+        "fecha": "2026-12-15",
         "desde": 14,
         "hasta": 16
       },
