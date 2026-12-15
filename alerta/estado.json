@@ -3,18 +3,6 @@
     "items": [
       {
         "tipo": "viento",
-        "fecha": "2026-12-14",
-        "desde": 8,
-        "hasta": 10
-      },
-      {
-        "tipo": "viento",
-        "fecha": "2026-12-14",
-        "desde": 17,
-        "hasta": 19
-      },
-      {
-        "tipo": "viento",
         "fecha": "2026-12-16",
         "desde": 5,
         "hasta": 10
@@ -35,22 +23,22 @@
   },
   "precios": {
     "BTC": {
-      "fecha": "2026-12-14",
+      "fecha": "2026-12-15",
       "subio": 0,
-      "bajo": 1
+      "bajo": 3
     },
     "ETH": {
-      "fecha": "2026-12-14",
+      "fecha": "2026-12-15",
       "subio": 0,
-      "bajo": 0
+      "bajo": 3
     },
     "SPY": {
-      "fecha": "2026-12-11",
+      "fecha": "2026-12-14",
       "subio": 0,
       "bajo": 0
     },
     "GLD": {
-      "fecha": "2026-12-11",
+      "fecha": "2026-12-14",
       "subio": 0,
       "bajo": 0
     },
@@ -60,19 +48,19 @@
       "bajo": 0
     },
     "VIST": {
-      "fecha": "2026-12-11",
+      "fecha": "2026-12-14",
       "subio": 0,
-      "bajo": 1
+      "bajo": 0
     },
     "YPF": {
-      "fecha": "2026-12-11",
-      "subio": 0,
+      "fecha": "2026-12-14",
+      "subio": 1,
       "bajo": 0
     },
     "NVDA": {
-      "fecha": "2026-12-11",
+      "fecha": "2026-12-14",
       "subio": 0,
-      "bajo": 0
+      "bajo": 1
     }
   }
 }
