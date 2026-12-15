@@ -5,7 +5,7 @@
         "tipo": "viento",
         "fecha": "2026-12-16",
         "desde": 5,
-        "hasta": 10
+        "hasta": 13
       },
       {
         "tipo": "viento",
@@ -17,7 +17,7 @@
         "tipo": "viento",
         "fecha": "2026-12-18",
         "desde": 5,
-        "hasta": 7
+        "hasta": 10
       }
     ]
   },
@@ -33,12 +33,12 @@
       "bajo": 3
     },
     "SPY": {
-      "fecha": "2026-12-14",
+      "fecha": "2026-12-15",
       "subio": 0,
       "bajo": 0
     },
     "GLD": {
-      "fecha": "2026-12-14",
+      "fecha": "2026-12-15",
       "subio": 0,
       "bajo": 0
     },
@@ -48,19 +48,19 @@
       "bajo": 0
     },
     "VIST": {
-      "fecha": "2026-12-14",
+      "fecha": "2026-12-15",
       "subio": 0,
       "bajo": 0
     },
     "YPF": {
-      "fecha": "2026-12-14",
-      "subio": 1,
+      "fecha": "2026-12-15",
+      "subio": 0,
       "bajo": 0
     },
     "NVDA": {
-      "fecha": "2026-12-14",
+      "fecha": "2026-12-15",
       "subio": 0,
-      "bajo": 1
+      "bajo": 0
     }
   }
 }
