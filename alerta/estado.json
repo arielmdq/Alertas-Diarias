@@ -9,12 +9,6 @@
       },
       {
         "tipo": "viento",
-        "fecha": "2026-12-20",
-        "desde": 5,
-        "hasta": 19
-      },
-      {
-        "tipo": "viento",
         "fecha": "2026-12-21",
         "desde": 5,
         "hasta": 10
