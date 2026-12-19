@@ -2,34 +2,46 @@
   "olas": {
     "items": [
       {
-        "tipo": "viento",
+        "tipo": "lluvia",
         "fecha": "2026-12-20",
         "desde": 5,
-        "hasta": 19
+        "hasta": 6
       },
       {
-        "tipo": "viento",
+        "tipo": "lluvia",
+        "fecha": "2026-12-20",
+        "desde": 8,
+        "hasta": 9
+      },
+      {
+        "tipo": "lluvia",
+        "fecha": "2026-12-20",
+        "desde": 11,
+        "hasta": 15
+      },
+      {
+        "tipo": "lluvia",
+        "fecha": "2026-12-20",
+        "desde": 18,
+        "hasta": 20
+      },
+      {
+        "tipo": "lluvia",
         "fecha": "2026-12-21",
-        "desde": 5,
-        "hasta": 10
-      },
-      {
-        "tipo": "viento",
-        "fecha": "2026-12-22",
-        "desde": 5,
-        "hasta": 13
+        "desde": 15,
+        "hasta": 17
       }
     ]
   },
   "precios": {
     "BTC": {
       "fecha": "2026-12-18",
-      "subio": 0,
+      "subio": 1,
       "bajo": 0
     },
     "ETH": {
       "fecha": "2026-12-18",
-      "subio": 2,
+      "subio": 3,
       "bajo": 0
     },
     "SPY": {
@@ -43,7 +55,7 @@
       "bajo": 0
     },
     "YPFD": {
-      "fecha": "2026-11-06",
+      "fecha": "2026-12-18",
       "subio": 0,
       "bajo": 0
     },
@@ -61,6 +73,24 @@
       "fecha": "2026-12-18",
       "subio": 1,
       "bajo": 0
+    },
+    "SPYD": {
+      "fecha": "2026-12-18",
+      "subio": 0,
+      "bajo": 0
+    },
+    "GLDD": {
+      "fecha": "2026-12-18",
+      "subio": 0,
+      "bajo": 1
+    },
+    "VISTD": {
+      "fecha": "2026-12-18",
+      "subio": 0,
+      "bajo": 1
     }
+  },
+  "erroresAvisados": {
+    "VIST": "2026-12-18"
   }
 }
