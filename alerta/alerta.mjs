@@ -1,4 +1,4 @@
-// Alertas por Telegram: ventanas de olas, tramos de viento bueno y movimientos de precios.
+// Alertas por Telegram: ventanas de olas, lluvia y movimientos de precios.
 // Los valores que se pueden cambiar están en config.mjs (no hace falta tocar este archivo).
 // Requiere Node 18+ (fetch incluido). No necesita dependencias.
 //
@@ -110,7 +110,7 @@ const isoDe = (d) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.
 const fechaHoyART = isoDe(ahoraART);
 
 /***********************
- * OLAS Y VIENTO (misma lógica que script.js de la app)
+ * OLAS Y LLUVIA (las ventanas usan la misma lógica que script.js de la app)
  ***********************/
 function gradosANombre(g) {
   if (g == null || isNaN(g)) return "-";
@@ -228,24 +228,30 @@ function resumir(b, tipo, fecha) {
 }
 
 function itemsDelDia(filas, fecha) {
-  const items = [];
-
-  // 🟢 Ventanas: viento bueno + energía suficiente
-  agruparConsecutivas(filas, (f) => f.color === "verde")
+  // 🟢 Ventanas: viento bueno + energía suficiente, durante varias horas seguidas
+  return agruparConsecutivas(filas, (f) => f.color === "verde")
     .filter((b) => b.length >= O.minHorasVentana)
-    .forEach((b) => items.push(resumir(b, "verde", fecha)));
+    .map((b) => resumir(b, "verde", fecha));
+}
 
-  // 🌬️ Tramos de viento bueno (con cualquier energía). Si todo el tramo ya es una
-  // ventana verde, no se repite.
-  if (O.avisarVientoBueno) {
-    agruparConsecutivas(filas, (f) => f.color !== "roja")
-      .filter((b) => b.length >= O.minHorasViento)
-      .filter((b) => !(b.every((f) => f.color === "verde") && b.length >= O.minHorasVentana))
-      .forEach((b) => items.push(resumir(b, "viento", fecha)));
+// 🌧️ Lluvia de un día: tramos de horas seguidas con lluvia y los mm totales de cada tramo.
+function itemsLluviaDelDia(offset, fecha, clima) {
+  const horas = [];
+  for (let h = O.lluviaHoraInicio; h <= O.lluviaHoraFin; h++) {
+    if (offset === 0 && h <= horaActual) continue; // hoy: solo las horas que todavía no pasaron
+    const idx = clima.hourly.time.indexOf(`${fecha}T${pad(h)}:00`);
+    if (idx === -1) continue;
+    horas.push({ hora: h, mm: Number(clima.hourly.rain[idx]) || 0 });
   }
-
-  // verdes primero, después por hora
-  return items.sort((a, b) => (a.tipo === b.tipo ? a.desde - b.desde : a.tipo === "verde" ? -1 : 1));
+  return agruparConsecutivas(horas, (f) => f.mm > 0)
+    .map((b) => ({
+      tipo: "lluvia",
+      fecha,
+      desde: b[0].hora,
+      hasta: b.at(-1).hora,
+      mm: b.reduce((a, f) => a + f.mm, 0),
+    }))
+    .filter((it) => it.mm >= O.lluviaMinMm);
 }
 
 function rangoNum(min, max, dec = 0) {
@@ -258,13 +264,13 @@ const DIAS_SEMANA = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 
 // Plantillas de los mensajes (se cambian en config.mjs; estos son los valores por defecto)
 const MSG = {
-  ventana: "{dia} {fecha} 🟢 {horas}h energía {energia} ({clase})",
-  viento: "{dia} {fecha} viento bueno {horas}h · {viento} {vel} km/h",
+  ventana: "{dia} 🟢 {horas}h energía {energia}",
+  lluvia: "{dia} 🌧️ lluvia {horas}h {mm}mm",
   marcaNuevo: "🆕 ",
   ...(O.mensajes ?? {}),
 };
 
-// Una línea por ventana / tramo, armada con la plantilla correspondiente
+// Una línea por ventana / lluvia, armada con la plantilla correspondiente
 function lineaItem(it, marcar) {
   const [y, m, d] = it.fecha.split("-").map(Number);
   const valores = {
@@ -273,15 +279,21 @@ function lineaItem(it, marcar) {
     horas: it.desde === it.hasta ? `${it.desde}` : `${it.desde}–${it.hasta}`,
     desde: it.desde,
     hasta: it.hasta,
-    energia: rangoNum(it.energiaMin, it.energiaMax),
-    clase: clasificarEnergia(it.energiaProm),
-    viento: it.dirs.join("/"),
-    vel: rangoNum(it.velMin, it.velMax),
-    swell: it.swellDir,
-    altura: rangoNum(it.alturaMin, it.alturaMax, 1),
-    periodo: it.periodo.toFixed(1),
   };
-  const plantilla = it.tipo === "verde" ? MSG.ventana : MSG.viento;
+  if (it.tipo === "lluvia") {
+    valores.mm = it.mm.toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  } else {
+    Object.assign(valores, {
+      energia: rangoNum(it.energiaMin, it.energiaMax),
+      clase: clasificarEnergia(it.energiaProm),
+      viento: it.dirs.join("/"),
+      vel: rangoNum(it.velMin, it.velMax),
+      swell: it.swellDir,
+      altura: rangoNum(it.alturaMin, it.alturaMax, 1).replace(/\./g, ","),
+      periodo: it.periodo.toFixed(1),
+    });
+  }
+  const plantilla = it.tipo === "lluvia" ? MSG.lluvia : MSG.ventana;
   const linea = plantilla.replace(/\{(\w+)\}/g, (txt, k) => (k in valores ? valores[k] : txt));
   return (marcar && it.nuevo ? MSG.marcaNuevo : "") + linea;
 }
@@ -293,17 +305,30 @@ async function seccionOlas(estado, nuevo) {
   const urlViento =
     `https://api.openweathermap.org/data/2.5/forecast?lat=${O.lat}&lon=${O.lon}` +
     `&units=metric&appid=${OPENWEATHER_KEY}`;
+  const urlLluvia =
+    `https://api.open-meteo.com/v1/forecast?latitude=${O.lat}&longitude=${O.lon}` +
+    `&hourly=rain&forecast_days=7&timezone=${encodeURIComponent("America/Argentina/Buenos_Aires")}`;
 
   const [olas, viento] = await Promise.all([
     getJSON(urlOlas, "Open-Meteo Marine"),
     getJSON(urlViento, "OpenWeather"),
   ]);
 
-  const dias = [];
+  // La lluvia se pide aparte: si esa consulta falla, igual se avisan las ventanas.
+  let clima = null;
+  if (O.avisarLluvia) {
+    try {
+      clima = await getJSON(urlLluvia, "Open-Meteo clima");
+    } catch (e) {
+      console.log(`::warning title=Lluvia::${e.message}`);
+    }
+  }
+
+  const todos = [];
   for (let off = 0; off <= O.diasAdelante; off++) {
     const fecha = isoDe(diaDe(off));
-    const items = itemsDelDia(filasDelDia(off, fecha, olas, viento), fecha);
-    if (items.length) dias.push({ off, items });
+    todos.push(...itemsDelDia(filasDelDia(off, fecha, olas, viento), fecha));
+    if (clima) todos.push(...itemsLluviaDelDia(off, fecha, clima));
   }
 
   // ¿Qué es nuevo? Un tramo es "nuevo" si antes no había ninguno del mismo tipo que se superponga
@@ -312,13 +337,12 @@ async function seccionOlas(estado, nuevo) {
   const esNuevo = (it) =>
     !previos.some((p) => p.fecha === it.fecha && p.tipo === it.tipo && p.desde <= it.hasta && it.desde <= p.hasta);
 
-  const todos = dias.flatMap((d) => d.items);
   todos.forEach((it) => (it.nuevo = esNuevo(it)));
   const hayNuevos = todos.some((it) => it.nuevo);
 
   const nV = todos.filter((i) => i.tipo === "verde").length;
-  const nW = todos.filter((i) => i.tipo === "viento").length;
-  console.log(`Olas: ${nV} ventanas, ${nW} tramos de viento bueno, ${todos.filter((i) => i.nuevo).length} nuevos`);
+  const nL = todos.filter((i) => i.tipo === "lluvia").length;
+  console.log(`Olas: ${nV} ventanas, ${nL} lluvias, ${todos.filter((i) => i.nuevo).length} nuevos`);
 
   if (todos.length) {
     if (SIEMPRE || !O.soloSiHayNovedad || hayNuevos) {
@@ -332,26 +356,30 @@ async function seccionOlas(estado, nuevo) {
       console.log(`Olas: alerta enviada (${n} mensaje${n === 1 ? "" : "s"}).`);
     }
   } else if (SIEMPRE) {
-    await enviar(`🌊 Sin ventanas ni viento bueno en los próximos ${O.diasAdelante + 1} días.\n${APP_URL}`);
+    await enviar(
+      `🌊 Sin ventanas buenas${O.avisarLluvia ? " ni lluvia" : ""} en los próximos ${O.diasAdelante + 1} días.\n${APP_URL}`
+    );
     console.log("Olas: enviado mensaje de prueba (sin ventanas).");
   }
 
   // El estado se guarda después de enviar: si Telegram falla, el próximo chequeo reintenta.
   // Si un tramo ya estaba, se guarda la unión de horas: así, cuando "hoy" se va achicando con el
   // paso de las horas, el archivo no cambia y no se generan commits de más.
-  nuevo.olas = {
-    items: todos.map((it) => {
-      const sol = previos.filter(
-        (p) => p.fecha === it.fecha && p.tipo === it.tipo && p.desde <= it.hasta && it.desde <= p.hasta
-      );
-      return {
-        tipo: it.tipo,
-        fecha: it.fecha,
-        desde: Math.min(it.desde, ...sol.map((p) => p.desde)),
-        hasta: Math.max(it.hasta, ...sol.map((p) => p.hasta)),
-      };
-    }),
-  };
+  const items = todos.map((it) => {
+    const sol = previos.filter(
+      (p) => p.fecha === it.fecha && p.tipo === it.tipo && p.desde <= it.hasta && it.desde <= p.hasta
+    );
+    return {
+      tipo: it.tipo,
+      fecha: it.fecha,
+      desde: Math.min(it.desde, ...sol.map((p) => p.desde)),
+      hasta: Math.max(it.hasta, ...sol.map((p) => p.hasta)),
+    };
+  });
+  // Si no se pudo consultar la lluvia, se conservan las ya avisadas para no repetirlas en el próximo chequeo.
+  const lluviasConservadas =
+    O.avisarLluvia && !clima ? previos.filter((p) => p.tipo === "lluvia" && p.fecha >= fechaHoyART) : [];
+  nuevo.olas = { items: [...items, ...lluviasConservadas] };
 }
 
 /***********************
