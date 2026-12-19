@@ -24,7 +24,7 @@ export const CONFIG = {
 
     // Horas del día que se evalúan para las ventanas (hora argentina). La app usa de 5 a 19.
     horaInicio: 5,
-    horaFin: 21,
+    horaFin: 19,
 
     // 🟢 VENTANA = viento bueno + olas con energía suficiente.
     // Cuántas horas seguidas hacen falta para que cuente como ventana:
@@ -39,9 +39,13 @@ export const CONFIG = {
     // Horas del día en que se busca lluvia (hora argentina):
     lluviaHoraInicio: 5,
     lluviaHoraFin: 23,
-    // Lluvia total mínima (en mm) de un tramo para que se avise. Sirve para ignorar garúas
+    // Lluvia total mínima (en mm, sumando los tramos que se juntan) para que se avise. Sirve para ignorar garúas
     // de 0,1 o 0,2 mm. Poné 0 si querés que avise cualquier lluvia, por mínima que sea.
     lluviaMinMm: 0.5,
+    // Si entre dos tramos de lluvia del mismo día hay hasta esta cantidad de horas SIN lluvia,
+    // se juntan en una sola línea (con el promedio de los mm de cada tramo). Ej: con 4, lluvia de 7–9h y de 11–15h
+    // y de 18–21h sale "7–21h". Poné 0 para no juntar nada, o 24 para una sola línea por día.
+    lluviaUnirHuecoHoras: 4,
 
     // true  = te escribe solo cuando aparece algo NUEVO (una ventana o una lluvia que antes no estaba).
     // false = te escribe en cada chequeo (5 veces por día) con todo lo que haya.
@@ -57,7 +61,7 @@ export const CONFIG = {
     //   {viento}  NO/NNO/N (direcciones)   {vel}  18–23 (en km/h)
     //   {swell}   SSE (dirección del swell)   {altura}  1,2–1,5 (en m)   {periodo}  11.0 (en s)
     // Solo para la lluvia 🌧️:
-    //   {mm}      1,2 (milímetros totales del tramo)
+    //   {mm}      1,2 (milímetros del tramo; si se juntaron varios tramos, el promedio de ellos)
     mensajes: {
       ventana: "{dia} 🟢 {horas}h energía {energia}",
       lluvia: "{dia} 🌧️ lluvia {horas}h {mm}mm",
@@ -98,12 +102,9 @@ export const CONFIG = {
       { nombre: "BTC", fuente: "coingecko", id: "bitcoin", moneda: "USD" },
       { nombre: "ETH", fuente: "coingecko", id: "ethereum", moneda: "USD" },
       { nombre: "SPY", fuente: "yahoo", id: "SPY.BA", moneda: "ARS" },
-      { nombre: "SPYD", fuente: "yahoo", id: "SPYD.BA", moneda: "USD" },
       { nombre: "GLD", fuente: "yahoo", id: "GLD.BA", moneda: "ARS" },
-      { nombre: "GLDD", fuente: "yahoo", id: "GLDD.BA", moneda: "USD" },
-      { nombre: "VISTD", fuente: "yahoo", id: "VISTD.BA", moneda: "USD" },
+      { nombre: "VIST", fuente: "yahoo", id: "VIST.BA", moneda: "ARS" },
       { nombre: "YPFD", fuente: "yahoo", id: "YPFD.BA", moneda: "ARS" },
     ],
   },
 };
-
