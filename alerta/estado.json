@@ -5,25 +5,25 @@
         "tipo": "lluvia",
         "fecha": "2026-12-20",
         "desde": 17,
-        "hasta": 17
+        "hasta": 19
       },
       {
         "tipo": "lluvia",
         "fecha": "2026-12-21",
-        "desde": 7,
-        "hasta": 8
-      },
-      {
-        "tipo": "lluvia",
-        "fecha": "2026-12-21",
-        "desde": 13,
-        "hasta": 17
-      },
-      {
-        "tipo": "lluvia",
-        "fecha": "2026-12-21",
-        "desde": 23,
+        "desde": 22,
         "hasta": 23
+      },
+      {
+        "tipo": "lluvia",
+        "fecha": "2026-12-23",
+        "desde": 7,
+        "hasta": 12
+      },
+      {
+        "tipo": "lluvia",
+        "fecha": "2026-12-23",
+        "desde": 16,
+        "hasta": 21
       }
     ]
   },
