@@ -4,43 +4,37 @@
       {
         "tipo": "lluvia",
         "fecha": "2026-12-20",
-        "desde": 5,
-        "hasta": 6
-      },
-      {
-        "tipo": "lluvia",
-        "fecha": "2026-12-20",
-        "desde": 8,
-        "hasta": 9
-      },
-      {
-        "tipo": "lluvia",
-        "fecha": "2026-12-20",
-        "desde": 11,
-        "hasta": 15
-      },
-      {
-        "tipo": "lluvia",
-        "fecha": "2026-12-20",
-        "desde": 18,
-        "hasta": 20
+        "desde": 17,
+        "hasta": 17
       },
       {
         "tipo": "lluvia",
         "fecha": "2026-12-21",
-        "desde": 15,
+        "desde": 7,
+        "hasta": 8
+      },
+      {
+        "tipo": "lluvia",
+        "fecha": "2026-12-21",
+        "desde": 13,
         "hasta": 17
+      },
+      {
+        "tipo": "lluvia",
+        "fecha": "2026-12-21",
+        "desde": 23,
+        "hasta": 23
       }
     ]
   },
   "precios": {
     "BTC": {
-      "fecha": "2026-12-18",
-      "subio": 1,
+      "fecha": "2026-12-19",
+      "subio": 2,
       "bajo": 0
     },
     "ETH": {
-      "fecha": "2026-12-18",
+      "fecha": "2026-12-19",
       "subio": 3,
       "bajo": 0
     },
@@ -91,6 +85,6 @@
     }
   },
   "erroresAvisados": {
-    "VIST": "2026-12-18"
+    "VIST": "2026-12-19"
   }
 }
