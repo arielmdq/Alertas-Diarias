@@ -1,7 +1,7 @@
 // =====================================================================
 //  CONFIGURACIÓN DE LAS ALERTAS
 //  Este es el único archivo que necesitás tocar para cambiar valores.
-//  (Los horarios de los chequeos están en el workflow, ver abajo.)
+//  (Los horarios de los chequeos están en el workflow: buscaolas-alerta.yml)
 //
 //  Cómo editarlo en GitHub: abrí este archivo en tu repo, tocá el
 //  lápiz ✏️, cambiá lo que quieras y tocá "Commit changes".
@@ -9,10 +9,10 @@
 // =====================================================================
 
 export const CONFIG = {
-  // Link que aparece al final de los mensajes
+  // Link de la app (se usa en los mensajes de prueba)
   appUrl: "https://buscaolas.netlify.app/",
 
-  // ───────────────────────── OLAS Y VIENTO ─────────────────────────
+  // ───────────────────────── OLAS Y LLUVIA ─────────────────────────
   olas: {
     // Lugar del pronóstico (Mar del Plata). Cambiá estos dos números si querés otro spot.
     lat: -38.0055,
@@ -22,43 +22,50 @@ export const CONFIG = {
     // Máximo 6, pero pasando de 4 el viento no tiene pronóstico confiable.
     diasAdelante: 4,
 
-    // Horas del día que se evalúan (hora argentina). La app usa de 5 a 19.
+    // Horas del día que se evalúan para las ventanas (hora argentina). La app usa de 5 a 19.
     horaInicio: 5,
-    horaFin: 19,
+    horaFin: 21,
 
     // 🟢 VENTANA = viento bueno + olas con energía suficiente.
     // Cuántas horas seguidas hacen falta para que cuente como ventana:
     minHorasVentana: 2,
-    // Energía mínima de las olas para que una hora sea 🟢 (si es menor, queda "regular").
+    // Energía mínima de las olas para que una hora cuente como 🟢.
     // Energía = altura² × período × 10. Referencia: 40 débil, 70 media, 150 fuerte.
     energiaMinimaVerde: 70,
 
-    // 🌬️ TRAMOS DE VIENTO BUENO (aunque las olas sean chicas).
-    // false = no avisa tramos de viento, solo las ventanas verdes.
-    avisarVientoBueno: true,
-    // Horas seguidas de viento bueno para que se avise:
-    minHorasViento: 2,
+    // 🌧️ LLUVIA
+    // true = avisa los días y horarios de lluvia, con los milímetros. false = no avisa lluvia.
+    avisarLluvia: true,
+    // Horas del día en que se busca lluvia (hora argentina):
+    lluviaHoraInicio: 5,
+    lluviaHoraFin: 23,
+    // Lluvia total mínima (en mm) de un tramo para que se avise. Sirve para ignorar garúas
+    // de 0,1 o 0,2 mm. Poné 0 si querés que avise cualquier lluvia, por mínima que sea.
+    lluviaMinMm: 0.5,
 
-    // true  = te escribe solo cuando aparece algo NUEVO (una ventana o tramo que antes no estaba).
+    // true  = te escribe solo cuando aparece algo NUEVO (una ventana o una lluvia que antes no estaba).
     // false = te escribe en cada chequeo (5 veces por día) con todo lo que haya.
     soloSiHayNovedad: true,
 
-    // FORMATO DE LOS MENSAJES: una línea por ventana 🟢 y una por tramo de viento bueno.
+    // FORMATO DE LOS MENSAJES: una línea por ventana 🟢 y una por lluvia 🌧️.
     // Podés cambiar el texto y mover o borrar los {marcadores}.
-    // Marcadores disponibles:
-    //   {dia}     Dom, Lun, Mar...          {fecha}   8/11
-    //   {horas}   5–7                       {desde} {hasta}   hora de inicio y de fin
-    //   {energia} 73–78                     {clase}   Media, Fuerte...
-    //   {viento}  NO/NNO/N (direcciones)    {vel}     18–23 (en km/h)
-    //   {swell}   SSE (dirección del swell) {altura}  1.2–1.5 (en m)    {periodo}  11.0 (en s)
+    // Marcadores para las dos:
+    //   {dia}     Dom, Lun, Mar...    {fecha}   8/11 (no se usa por defecto)
+    //   {horas}   5–7                 {desde} {hasta}   hora de inicio y de fin
+    // Solo para la ventana 🟢:
+    //   {energia} 73–78               {clase}   Media, Fuerte...
+    //   {viento}  NO/NNO/N (direcciones)   {vel}  18–23 (en km/h)
+    //   {swell}   SSE (dirección del swell)   {altura}  1,2–1,5 (en m)   {periodo}  11.0 (en s)
+    // Solo para la lluvia 🌧️:
+    //   {mm}      1,2 (milímetros totales del tramo)
     mensajes: {
-      ventana: "{dia} {fecha} 🟢 {horas}h energía {energia} ({clase})",
-      viento: "{dia} {fecha} viento bueno {horas}h · {viento} {vel} km/h",
+      ventana: "{dia} 🟢 {horas}h energía {energia}",
+      lluvia: "{dia} 🌧️ lluvia {horas}h {mm}mm",
       // Marca que se agrega adelante de lo nuevo, solo cuando el mensaje mezcla cosas nuevas y viejas
       marcaNuevo: "🆕 ",
     },
 
-    // Qué se considera VIENTO BUENO. Es la misma regla que usa la app (script.js).
+    // Qué se considera VIENTO BUENO para una ventana. Es la misma regla que usa la app (script.js).
     // Si algún día la cambiás en la app, cambiala también acá.
     //   direcciones: de dónde sopla
     //   maxKmh: velocidad máxima en km/h, inclusive (19 = "menos de 20", 11 = "menos de 12")
@@ -76,8 +83,8 @@ export const CONFIG = {
     // Como máximo una vez por nivel por día. Cambiá este número cuando quieras.
     umbralPorcentaje: 2,
 
-    // Lista de activos. Para AGREGAR uno copiá una línea y cambiá los datos.
-    // Para SACAR uno borrá su línea (o ponele // adelante).
+    // Lista de activos. Para AGREGAR uno copiá una línea entera y cambiá los datos
+    // (cada línea termina con coma). Para SACAR uno borrá su línea (o ponele // adelante).
     //
     //   nombre : cómo aparece en el mensaje (cualquier texto, sin repetir)
     //   fuente : "coingecko" para cripto, "yahoo" para acciones y CEDEARs
@@ -91,10 +98,13 @@ export const CONFIG = {
       { nombre: "BTC", fuente: "coingecko", id: "bitcoin", moneda: "USD" },
       { nombre: "ETH", fuente: "coingecko", id: "ethereum", moneda: "USD" },
       { nombre: "SPY", fuente: "yahoo", id: "SPY.BA", moneda: "ARS" },
+       { nombre: "SPYD", fuente: "yahoo", id: "SPYD.BA", moneda: "USD" },
       { nombre: "GLD", fuente: "yahoo", id: "GLD.BA", moneda: "ARS" },
-      { nombre: "VIST", fuente: "yahoo", id: "VIST", moneda: "USD" },
-      { nombre: "YPF", fuente: "yahoo", id: "YPF", moneda: "USD" },
-      { nombre: "NVDA", fuente: "yahoo", id: "NVDA", moneda: "USD" },
+      { nombre: "GLDD", fuente: "yahoo", id: "GLDD.BA", moneda: "USD" },
+      { nombre: "VIST", fuente: "yahoo", id: "VIST.BA", moneda: "ARS" },
+        { nombre: "VISTD", fuente: "yahoo", id: "VISTD.BA", moneda: "USD" },
+      { nombre: "YPFD", fuente: "yahoo", id: "YPFD.BA", moneda: "ARS" },
     ],
   },
 };
+
