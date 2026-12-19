@@ -243,15 +243,29 @@ function itemsLluviaDelDia(offset, fecha, clima) {
     if (idx === -1) continue;
     horas.push({ hora: h, mm: Number(clima.hourly.rain[idx]) || 0 });
   }
-  return agruparConsecutivas(horas, (f) => f.mm > 0)
-    .map((b) => ({
-      tipo: "lluvia",
-      fecha,
-      desde: b[0].hora,
-      hasta: b.at(-1).hora,
-      mm: b.reduce((a, f) => a + f.mm, 0),
-    }))
-    .filter((it) => it.mm >= O.lluviaMinMm);
+  const tramos = agruparConsecutivas(horas, (f) => f.mm > 0).map((b) => ({
+    desde: b[0].hora,
+    hasta: b.at(-1).hora,
+    mm: b.reduce((a, f) => a + f.mm, 0),
+  }));
+
+  // Se unen los tramos separados por pocas horas secas, para tener una sola línea por lluvia.
+  // Los mm que se muestran son el PROMEDIO de los mm de los tramos que se juntaron
+  // (si es un solo tramo, son sus mm). Para el filtro de lluviaMinMm se usa la suma.
+  const unidos = [];
+  for (const t of tramos) {
+    const ult = unidos.at(-1);
+    if (ult && t.desde - ult.hasta - 1 <= (O.lluviaUnirHuecoHoras ?? 0)) {
+      ult.hasta = t.hasta;
+      ult.total += t.mm;
+      ult.n += 1;
+    } else {
+      unidos.push({ desde: t.desde, hasta: t.hasta, total: t.mm, n: 1 });
+    }
+  }
+  return unidos
+    .filter((t) => t.total >= O.lluviaMinMm)
+    .map((t) => ({ tipo: "lluvia", fecha, desde: t.desde, hasta: t.hasta, mm: t.total / t.n }));
 }
 
 function rangoNum(min, max, dec = 0) {
