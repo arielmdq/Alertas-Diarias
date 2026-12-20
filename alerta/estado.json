@@ -3,9 +3,9 @@
     "items": [
       {
         "tipo": "lluvia",
-        "fecha": "2026-12-20",
-        "desde": 15,
-        "hasta": 19
+        "fecha": "2026-12-21",
+        "desde": 8,
+        "hasta": 17
       },
       {
         "tipo": "lluvia",
@@ -18,19 +18,25 @@
         "fecha": "2026-12-23",
         "desde": 7,
         "hasta": 21
+      },
+      {
+        "tipo": "lluvia",
+        "fecha": "2026-12-24",
+        "desde": 5,
+        "hasta": 9
       }
     ]
   },
   "precios": {
     "BTC": {
-      "fecha": "2026-12-19",
-      "subio": 2,
-      "bajo": 0
+      "fecha": "2026-12-20",
+      "subio": 0,
+      "bajo": 1
     },
     "ETH": {
-      "fecha": "2026-12-19",
-      "subio": 3,
-      "bajo": 0
+      "fecha": "2026-12-20",
+      "subio": 0,
+      "bajo": 1
     },
     "SPY": {
       "fecha": "2026-12-18",
@@ -79,6 +85,6 @@
     }
   },
   "erroresAvisados": {
-    "VIST": "2026-12-19"
+    "VIST": "2026-12-20"
   }
 }
