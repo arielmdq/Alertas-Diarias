@@ -1,6 +1,13 @@
 {
   "olas": {
-    "items": []
+    "items": [
+      {
+        "tipo": "lluvia",
+        "fecha": "2026-12-25",
+        "desde": 22,
+        "hasta": 23
+      }
+    ]
   },
   "precios": {
     "BTC": {
