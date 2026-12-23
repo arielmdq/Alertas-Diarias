@@ -4,7 +4,7 @@
       {
         "tipo": "lluvia",
         "fecha": "2026-12-23",
-        "desde": 6,
+        "desde": 5,
         "hasta": 7
       },
       {
@@ -24,7 +24,7 @@
   "precios": {
     "BTC": {
       "fecha": "2026-12-22",
-      "subio": 2,
+      "subio": 3,
       "bajo": 0
     },
     "ETH": {
