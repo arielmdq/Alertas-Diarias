@@ -6,18 +6,24 @@
         "fecha": "2026-12-25",
         "desde": 18,
         "hasta": 23
+      },
+      {
+        "tipo": "verde",
+        "fecha": "2026-12-27",
+        "desde": 5,
+        "hasta": 7
       }
     ]
   },
   "precios": {
     "BTC": {
-      "fecha": "2026-12-24",
-      "subio": 3,
+      "fecha": "2026-12-25",
+      "subio": 0,
       "bajo": 0
     },
     "ETH": {
-      "fecha": "2026-12-24",
-      "subio": 2,
+      "fecha": "2026-12-25",
+      "subio": 0,
       "bajo": 0
     },
     "SPY": {
@@ -67,6 +73,6 @@
     }
   },
   "erroresAvisados": {
-    "VIST": "2026-12-24"
+    "VIST": "2026-12-25"
   }
 }
