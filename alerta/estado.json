@@ -2,12 +2,6 @@
   "olas": {
     "items": [
       {
-        "tipo": "lluvia",
-        "fecha": "2026-12-25",
-        "desde": 18,
-        "hasta": 23
-      },
-      {
         "tipo": "verde",
         "fecha": "2026-12-27",
         "desde": 5,
