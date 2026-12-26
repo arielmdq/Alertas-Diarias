@@ -6,6 +6,12 @@
         "fecha": "2026-12-27",
         "desde": 5,
         "hasta": 7
+      },
+      {
+        "tipo": "lluvia",
+        "fecha": "2026-12-30",
+        "desde": 10,
+        "hasta": 18
       }
     ]
   },
