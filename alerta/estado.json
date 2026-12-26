@@ -8,6 +8,12 @@
         "hasta": 7
       },
       {
+        "tipo": "verde",
+        "fecha": "2026-12-30",
+        "desde": 5,
+        "hasta": 7
+      },
+      {
         "tipo": "lluvia",
         "fecha": "2026-12-30",
         "desde": 10,
