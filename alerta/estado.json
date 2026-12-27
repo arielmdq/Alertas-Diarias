@@ -3,26 +3,20 @@
     "items": [
       {
         "tipo": "verde",
-        "fecha": "2026-12-27",
+        "fecha": "2026-12-31",
         "desde": 5,
         "hasta": 7
-      },
-      {
-        "tipo": "lluvia",
-        "fecha": "2026-12-30",
-        "desde": 10,
-        "hasta": 18
       }
     ]
   },
   "precios": {
     "BTC": {
-      "fecha": "2026-12-26",
+      "fecha": "2026-12-27",
       "subio": 0,
       "bajo": 0
     },
     "ETH": {
-      "fecha": "2026-12-26",
+      "fecha": "2026-12-27",
       "subio": 0,
       "bajo": 0
     },
@@ -73,6 +67,6 @@
     }
   },
   "erroresAvisados": {
-    "VIST": "2026-12-26"
+    "VIST": "2026-12-27"
   }
 }
