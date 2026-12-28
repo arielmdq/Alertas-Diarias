@@ -533,7 +533,7 @@ async function seccionPrecios(estado, nuevo) {
     if (avisados[n] === fechaHoyART) siguen[n] = fechaHoyART;
     else porAvisar.push(r);
   }
-  if (porAvisar.length) {
+  if (P.avisarErrores && porAvisar.length) {
     await enviar(
       `⚠️ No pude leer ${porAvisar.length === 1 ? "este activo" : "estos activos"}:\n` +
         `${porAvisar.map((r) => `• ${r.activo.nombre}: ${r.error}`).join("\n")}\n` +
