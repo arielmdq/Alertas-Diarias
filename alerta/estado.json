@@ -5,33 +5,33 @@
         "tipo": "verde",
         "fecha": "2026-12-31",
         "desde": 5,
-        "hasta": 10
+        "hasta": 13
       }
     ]
   },
   "precios": {
     "BTC": {
-      "fecha": "2026-12-27",
+      "fecha": "2026-12-28",
       "subio": 0,
-      "bajo": 0
+      "bajo": 1
     },
     "ETH": {
-      "fecha": "2026-12-27",
+      "fecha": "2026-12-28",
       "subio": 0,
-      "bajo": 0
+      "bajo": 1
     },
     "SPY": {
-      "fecha": "2026-12-24",
+      "fecha": "2026-12-28",
       "subio": 0,
       "bajo": 0
     },
     "GLD": {
-      "fecha": "2026-12-24",
+      "fecha": "2026-12-28",
       "subio": 0,
       "bajo": 0
     },
     "YPFD": {
-      "fecha": "2026-12-24",
+      "fecha": "2026-12-28",
       "subio": 0,
       "bajo": 0
     },
@@ -65,8 +65,5 @@
       "subio": 0,
       "bajo": 1
     }
-  },
-  "erroresAvisados": {
-    "VIST": "2026-12-27"
   }
 }
