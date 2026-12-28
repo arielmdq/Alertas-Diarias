@@ -87,6 +87,11 @@ export const CONFIG = {
     // Como máximo una vez por nivel por día. Cambiá este número cuando quieras.
     umbralPorcentaje: 2,
 
+    // Si un activo no se puede leer (símbolo mal escrito o la fuente no responde):
+    // true  = te manda un aviso "⚠️ No pude leer este activo" (una vez por día).
+    // false = no te avisa nada (el activo simplemente se saltea).
+    avisarErrores: false,
+
     // Lista de activos. Para AGREGAR uno copiá una línea entera y cambiá los datos
     // (cada línea termina con coma). Para SACAR uno borrá su línea (o ponele // adelante).
     //
