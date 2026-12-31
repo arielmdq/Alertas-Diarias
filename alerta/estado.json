@@ -9,12 +9,6 @@
       },
       {
         "tipo": "verde",
-        "fecha": "2027-01-01",
-        "desde": 5,
-        "hasta": 7
-      },
-      {
-        "tipo": "verde",
         "fecha": "2027-01-02",
         "desde": 5,
         "hasta": 10
@@ -30,12 +24,12 @@
   "precios": {
     "BTC": {
       "fecha": "2026-12-30",
-      "subio": 0,
+      "subio": 2,
       "bajo": 0
     },
     "ETH": {
       "fecha": "2026-12-30",
-      "subio": 0,
+      "subio": 3,
       "bajo": 0
     },
     "SPY": {
