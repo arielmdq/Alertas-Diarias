@@ -5,7 +5,7 @@
         "tipo": "verde",
         "fecha": "2026-12-31",
         "desde": 5,
-        "hasta": 16
+        "hasta": 19
       },
       {
         "tipo": "verde",
@@ -18,12 +18,6 @@
         "fecha": "2027-01-03",
         "desde": 5,
         "hasta": 16
-      },
-      {
-        "tipo": "verde",
-        "fecha": "2027-01-04",
-        "desde": 5,
-        "hasta": 7
       }
     ]
   },
@@ -49,7 +43,7 @@
       "bajo": 0
     },
     "YPFD": {
-      "fecha": "2026-12-29",
+      "fecha": "2026-12-30",
       "subio": 0,
       "bajo": 0
     },
