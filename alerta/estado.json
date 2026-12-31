@@ -18,17 +18,23 @@
         "fecha": "2027-01-03",
         "desde": 5,
         "hasta": 16
+      },
+      {
+        "tipo": "verde",
+        "fecha": "2027-01-04",
+        "desde": 5,
+        "hasta": 7
       }
     ]
   },
   "precios": {
     "BTC": {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-31",
       "subio": 2,
       "bajo": 0
     },
     "ETH": {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-31",
       "subio": 3,
       "bajo": 0
     },
@@ -43,7 +49,7 @@
       "bajo": 0
     },
     "YPFD": {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-29",
       "subio": 0,
       "bajo": 0
     },
