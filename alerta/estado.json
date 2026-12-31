@@ -3,12 +3,6 @@
     "items": [
       {
         "tipo": "verde",
-        "fecha": "2026-12-31",
-        "desde": 5,
-        "hasta": 19
-      },
-      {
-        "tipo": "verde",
         "fecha": "2027-01-01",
         "desde": 5,
         "hasta": 7
