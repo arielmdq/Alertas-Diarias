@@ -25,12 +25,12 @@
     "BTC": {
       "fecha": "2026-12-31",
       "subio": 2,
-      "bajo": 0
+      "bajo": 2
     },
     "ETH": {
       "fecha": "2026-12-31",
       "subio": 3,
-      "bajo": 0
+      "bajo": 1
     },
     "SPY": {
       "fecha": "2026-12-30",
