@@ -3,12 +3,6 @@
     "items": [
       {
         "tipo": "verde",
-        "fecha": "2027-01-01",
-        "desde": 5,
-        "hasta": 7
-      },
-      {
-        "tipo": "verde",
         "fecha": "2027-01-02",
         "desde": 5,
         "hasta": 10
@@ -29,7 +23,7 @@
     },
     "ETH": {
       "fecha": "2027-01-01",
-      "subio": 0,
+      "subio": 1,
       "bajo": 1
     },
     "SPY": {
