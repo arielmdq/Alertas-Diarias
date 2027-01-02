@@ -18,18 +18,24 @@
         "fecha": "2027-01-04",
         "desde": 5,
         "hasta": 6
+      },
+      {
+        "tipo": "verde",
+        "fecha": "2027-01-06",
+        "desde": 5,
+        "hasta": 10
       }
     ]
   },
   "precios": {
     "BTC": {
-      "fecha": "2027-01-01",
+      "fecha": "2027-01-02",
       "subio": 0,
       "bajo": 2
     },
     "ETH": {
-      "fecha": "2027-01-01",
-      "subio": 1,
+      "fecha": "2027-01-02",
+      "subio": 0,
       "bajo": 1
     },
     "SPY": {
